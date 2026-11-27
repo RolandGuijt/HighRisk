@@ -1,0 +1,195 @@
+@page
+@model Test.Pages.Admin.SamlServiceProviders.EditModel
+
+<div class="container-fluid mb-4 px-0">
+
+    <header class="pb-3 mb-4 border-bottom">
+        <h1 class="fw-bold">
+            <i class="bi bi-shield-lock text-brand"></i>
+            Edit SAML Service Provider
+        </h1>
+    </header>
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <form method="post">
+        <input type="hidden" asp-for="InputModel.Id" />
+        @Html.ConcurrencyTokenField(m => m.InputModel.DataVersion)
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label asp-for="InputModel.EntityId" class="form-label"></label>
+                <input asp-for="InputModel.EntityId" class="form-control" />
+                <span asp-validation-for="InputModel.EntityId" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="InputModel.DisplayName" class="form-label"></label>
+                <input asp-for="InputModel.DisplayName" class="form-control" />
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="InputModel.Description" class="form-label"></label>
+            <textarea asp-for="InputModel.Description" class="form-control" rows="2"></textarea>
+        </div>
+
+        <div class="form-check mb-3">
+            <input asp-for="InputModel.Enabled" class="form-check-input" />
+            <label asp-for="InputModel.Enabled" class="form-check-label"></label>
+        </div>
+
+        <h2 class="h5 mt-4">Assertion Consumer Service Endpoints</h2>
+        <p class="text-muted">At least one ACS endpoint is required.</p>
+        @for (var i = 0; i < Model.InputModel.AcsEndpoints.Count; i++)
+        {
+            <div class="row g-2 mb-2 align-items-end">
+                <div class="col-md-5">
+                    <label asp-for="InputModel.AcsEndpoints[i].Location" class="form-label"></label>
+                    <input asp-for="InputModel.AcsEndpoints[i].Location" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="InputModel.AcsEndpoints[i].Binding" class="form-label"></label>
+                    <input type="hidden" asp-for="InputModel.AcsEndpoints[i].Binding" value="HttpPost" />
+                    <input class="form-control" value="HTTP-POST" readonly aria-label="Binding" />
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="InputModel.AcsEndpoints[i].Index" class="form-label"></label>
+                    <input asp-for="InputModel.AcsEndpoints[i].Index" class="form-control" />
+                </div>
+                <div class="col-md-1 form-check">
+                    <input asp-for="InputModel.AcsEndpoints[i].IsDefault" class="form-check-input" />
+                    <label asp-for="InputModel.AcsEndpoints[i].IsDefault" class="form-check-label"></label>
+                </div>
+                <div class="col-md-1">
+                    <button type="submit" formaction="?handler=RemoveAcsEndpoint&index=@i&id=@Model.InputModel.Id" class="btn btn-outline-danger">
+                        <i class="bi bi-trash" aria-hidden="true"></i>
+                        <span class="visually-hidden">Remove ACS endpoint @(i + 1)</span>
+                    </button>
+                </div>
+            </div>
+        }
+        <button type="submit" formaction="?handler=AddAcsEndpoint&id=@Model.InputModel.Id" class="btn btn-outline-secondary btn-sm mb-4">
+            <i class="bi bi-plus-lg"></i> Add ACS Endpoint
+        </button>
+
+        <h2 class="h5 mt-4">Single Logout Service Endpoints</h2>
+        @for (var i = 0; i < Model.InputModel.SloEndpoints.Count; i++)
+        {
+            <div class="row g-2 mb-2 align-items-end">
+                <div class="col-md-7">
+                    <label asp-for="InputModel.SloEndpoints[i].Location" class="form-label"></label>
+                    <input asp-for="InputModel.SloEndpoints[i].Location" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="InputModel.SloEndpoints[i].Binding" class="form-label"></label>
+                    <select asp-for="InputModel.SloEndpoints[i].Binding" class="form-select" asp-items="Html.GetEnumSelectList<Duende.IdentityServer.Models.SamlBinding>()"></select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" formaction="?handler=RemoveSloEndpoint&index=@i&id=@Model.InputModel.Id" class="btn btn-outline-danger">
+                        <i class="bi bi-trash" aria-hidden="true"></i>
+                        <span class="visually-hidden">Remove SLO endpoint @(i + 1)</span>
+                    </button>
+                </div>
+            </div>
+        }
+        <button type="submit" formaction="?handler=AddSloEndpoint&id=@Model.InputModel.Id" class="btn btn-outline-secondary btn-sm mb-4">
+            <i class="bi bi-plus-lg"></i> Add SLO Endpoint
+        </button>
+
+        <h2 class="h5 mt-4">Certificates</h2>
+        @for (var i = 0; i < Model.InputModel.Certificates.Count; i++)
+        {
+            <div class="row g-2 mb-2 align-items-end">
+                <input type="hidden" asp-for="InputModel.Certificates[i].Id" />
+                <div class="col-md-7">
+                    <label asp-for="InputModel.Certificates[i].Base64Data" class="form-label"></label>
+                    <textarea asp-for="InputModel.Certificates[i].Base64Data" class="form-control" rows="2"></textarea>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="InputModel.Certificates[i].Use" class="form-label"></label>
+                    <select asp-for="InputModel.Certificates[i].Use" class="form-select">
+                        @foreach (var value in Enum.GetValues<Duende.IdentityServer.Models.KeyUse>())
+                        {
+                            <option value="@value">@value</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" formaction="?handler=RemoveCertificate&index=@i&id=@Model.InputModel.Id" class="btn btn-outline-danger">
+                        <i class="bi bi-trash" aria-hidden="true"></i>
+                        <span class="visually-hidden">Remove certificate @(i + 1)</span>
+                    </button>
+                </div>
+            </div>
+        }
+        <button type="submit" formaction="?handler=AddCertificate&id=@Model.InputModel.Id" class="btn btn-outline-secondary btn-sm mb-4">
+            <i class="bi bi-plus-lg"></i> Add Certificate
+        </button>
+
+        <h2 class="h5 mt-4">Scopes and Claims</h2>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label asp-for="InputModel.AllowedScopesText" class="form-label"></label>
+                <textarea asp-for="InputModel.AllowedScopesText" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="InputModel.RequestedClaimTypesText" class="form-label"></label>
+                <textarea asp-for="InputModel.RequestedClaimTypesText" class="form-control" rows="3"></textarea>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label asp-for="InputModel.ClaimMappingsText" class="form-label"></label>
+                <textarea asp-for="InputModel.ClaimMappingsText" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="InputModel.AuthnContextMappingsText" class="form-label"></label>
+                <textarea asp-for="InputModel.AuthnContextMappingsText" class="form-control" rows="3"></textarea>
+            </div>
+        </div>
+
+        <h2 class="h5 mt-4">Protocol and Signing</h2>
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label asp-for="InputModel.DefaultNameIdFormat" class="form-label"></label>
+                <input asp-for="InputModel.DefaultNameIdFormat" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label asp-for="InputModel.SigningBehavior" class="form-label"></label>
+                <select asp-for="InputModel.SigningBehavior" class="form-select">
+                    <option value="">(use global default)</option>
+                    @foreach (var value in Enum.GetValues<Duende.IdentityServer.Models.SamlSigningBehavior>())
+                    {
+                        <option value="@value">@value</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="InputModel.AllowedSignatureAlgorithmsText" class="form-label"></label>
+                <textarea asp-for="InputModel.AllowedSignatureAlgorithmsText" class="form-control" rows="1"></textarea>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label asp-for="InputModel.RequireSignedAuthnRequests" class="form-label"></label>
+                <select asp-for="InputModel.RequireSignedAuthnRequests" class="form-select"></select>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="InputModel.RequireSignedLogoutResponses" class="form-label"></label>
+                <select asp-for="InputModel.RequireSignedLogoutResponses" class="form-select"></select>
+            </div>
+            <div class="col-md-4 form-check">
+                <input asp-for="InputModel.AllowIdpInitiated" class="form-check-input" />
+                <label asp-for="InputModel.AllowIdpInitiated" class="form-check-label"></label>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <button type="submit" formaction="?handler=Save&id=@Model.InputModel.Id" class="btn btn-primary">Save</button>
+            <a asp-page="/Admin/SamlServiceProviders/Index" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+
+    </form>
+
+</div>

@@ -1,0 +1,122 @@
+@page
+@model Test.Pages.Admin.SamlServiceProviders.IndexModel
+
+<div class="container-fluid mb-4 px-0">
+
+    <header class="pb-3 mb-4 border-bottom">
+        <h1 class="fw-bold">
+            <i class="bi bi-shield-lock text-brand"></i>
+            SAML Service Providers
+        </h1>
+        <span class="text-muted">
+            Manage the SAML 2.0 relying parties (Service Providers) that trust this Identity Provider.
+        </span>
+    </header>
+
+    <div class="alert alert-info" role="alert">
+        <i class="bi bi-info-circle"></i>
+        SAML is a licensed feature and may not be included in every Duende IdentityServer edition.
+        See our <a href="https://duendesoftware.com/pricing" target="_blank" rel="noopener">pricing page</a> for details.
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h2 class="h5 card-title">
+                <i class="bi bi-file-earmark-code"></i>
+                IdP Metadata
+            </h2>
+            <p class="card-text text-muted">
+                Give this URL to a Service Provider so it can import this Identity Provider's SAML 2.0 metadata
+                (entity ID, SSO/SLO endpoints, and signing certificate).
+            </p>
+            <div class="input-group">
+                <input type="text" id="saml-metadata-url" aria-label="SAML metadata URL" class="form-control" readonly value="@Model.MetadataUrl" />
+                <a class="btn btn-outline-secondary" href="@Model.MetadataUrl" target="_blank" rel="noopener">
+                    <i class="bi bi-box-arrow-up-right"></i>
+                    Open
+                </a>
+                <button type="button" id="saml-metadata-copy" class="btn btn-primary" data-copy-target="saml-metadata-url">
+                    <i class="bi bi-clipboard"></i>
+                    Copy
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-end align-items-end p-2 flex-nowrap">
+        <a class="btn btn-outline-primary text-decoration-none" asp-page="/Admin/SamlServiceProviders/New">
+            <i class="bi bi-plus-lg"></i>
+            Register Service Provider
+        </a>
+    </div>
+
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Entity Id</th>
+                <th>Display Name</th>
+                <th>Enabled</th>
+                <th>Certificates</th>
+                <th>Scopes</th>
+                <th><span class="visually-hidden">Actions</span></th>
+            </tr>
+        </thead>
+        <tbody class="table-group-divider">
+            @foreach (var sp in Model.ServiceProviders)
+            {
+                <tr>
+                    <td class="align-middle fw-bold">@sp.EntityId</td>
+                    <td class="align-middle">
+                        @if (string.IsNullOrWhiteSpace(sp.DisplayName))
+                        {
+                            <i class="text-muted fst-italic">None</i>
+                        }
+                        else
+                        {
+                            @sp.DisplayName
+                        }
+                    </td>
+                    <td class="align-middle">
+                        @if (sp.Enabled)
+                        {
+                            <span class="badge text-bg-success">Enabled</span>
+                        }
+                        else
+                        {
+                            <span class="badge text-bg-secondary">Disabled</span>
+                        }
+                    </td>
+                    <td class="align-middle">@sp.CertificateCount</td>
+                    <td class="align-middle">@sp.AllowedScopeCount</td>
+                    <td class="text-end">
+                        <a asp-page="/Admin/SamlServiceProviders/Edit"
+                           class="btn btn-link text-primary m-0 p-0"
+                           asp-route-id="@sp.Id">
+                            <i class="bi bi-pencil-square"></i>
+                            <span class="visually-hidden">Edit</span>
+                        </a>
+
+                        <a asp-page="/Admin/SamlServiceProviders/Delete"
+                           class="btn btn-link text-danger m-0 p-0"
+                           asp-route-id="@sp.Id">
+                            <i class="bi bi-trash"></i>
+                            <span class="visually-hidden">Delete</span>
+                        </a>
+                    </td>
+                </tr>
+            }
+            @if (!Model.ServiceProviders.Any())
+            {
+                <tr>
+                    <td colspan="6" class="text-center p-4">
+                        <div class="alert alert-light text-center mb-0">
+                            You do not have any SAML Service Providers registered.<br />
+                            Click "Register Service Provider" above to add one.
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

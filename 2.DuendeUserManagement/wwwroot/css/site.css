@@ -1,0 +1,237 @@
+:root {
+  --brand-color: var(--duende-charcoal);
+}
+
+.sidebar {
+  background-color: var(--duende-sand-soft) !important;
+}
+
+.sidebar a, .sidebar .link-body-emphasis {
+    text-decoration: none;
+    background-image: none;
+    transition: none;
+}
+
+.sidebar .nav-link.active {
+  background-color: var(--duende-green) !important;
+  color: var(--duende-charcoal) !important;
+}
+
+.text-brand {
+  color: var(--brand-color) !important;
+}
+
+.text-bg-brand {
+  background-color: var(--brand-color) !important;
+  color: #FFF !important;
+}
+
+.card .table {
+  --bs-table-bg: var(--duende-white);
+  --bs-table-color: var(--duende-charcoal);
+  --bs-table-border-color: rgba(36,32,32,0.12);
+}
+
+.card .list-group-item {
+  background-color: var(--duende-sand-soft) !important;
+}
+
+.welcome-page .logo {
+  width: 64px;
+}
+
+.dashboard a i.bi {
+  --bs-btn-color: var(--brand-color);
+  color: var(--brand-color) !important;
+}
+
+textarea.disco-doc,
+code.language-csharp {
+  /* cross-platform monospace stack */
+  font-family: Consolas, "Liberation Mono", Menlo, "Courier New", Courier, monospace; /* ultimate fallback */
+  font-size: 0.9rem;
+  line-height: 1.4;
+  padding: 0.5rem;
+  overflow-x: auto;
+  white-space: pre;
+  word-wrap: normal;
+  font-size: small;
+}
+
+code.language-csharp {
+  font-size: smaller;
+}
+
+/* Sidebar: full width on desktop, icon-only on phones or when collapsed on desktop. */
+.sidebar-logo-full {
+  display: block;
+  width: 120px;
+  max-width: 100%;
+  height: auto;
+  opacity: 0.85;
+}
+
+.sidebar-logo-icon {
+  display: none;
+  width: 32px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.sidebar-toggle {
+  border: 0;
+  background: none;
+  text-align: start;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 577px) {
+  .sidebar {
+    width: 240px;
+    max-width: 240px !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .sidebar-toggle {
+    display: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .sidebar {
+    width: 80px;
+    max-width: 80px !important;
+  }
+}
+
+body.sidebar-collapsed .sidebar {
+  width: 80px;
+  max-width: 80px !important;
+}
+
+@media (max-width: 576px) {
+  .sidebar-logo-full {
+    display: none !important;
+  }
+
+  /* Hidden visually but kept for screen readers, so icon-only links keep a name. */
+  .sidebar .nav-label {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+
+  .sidebar-logo-icon {
+    display: block;
+  }
+
+  .sidebar-brand {
+    justify-content: center;
+  }
+
+  .sidebar .p-3 {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+
+  .sidebar .nav-link {
+    text-align: center;
+  }
+}
+
+body.sidebar-collapsed .sidebar-logo-full {
+  display: none !important;
+}
+
+body.sidebar-collapsed .sidebar .nav-label {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+body.sidebar-collapsed .sidebar-logo-icon {
+  display: block;
+}
+
+body.sidebar-collapsed .sidebar-brand {
+  justify-content: center;
+}
+
+body.sidebar-collapsed .sidebar .p-3 {
+  padding-left: 0.5rem !important;
+  padding-right: 0.5rem !important;
+}
+
+body.sidebar-collapsed .sidebar .nav-link {
+  text-align: center;
+}
+
+body.sidebar-collapsed .sidebar-toggle .bi {
+  display: inline-block;
+  transform: rotate(180deg);
+}
+.icon-banner {
+  width: 32px;
+}
+
+.body-container {
+  margin-top: 60px;
+  padding-bottom: 40px;
+}
+
+.welcome-page li {
+  list-style: none;
+  padding: 4px;
+}
+
+.logged-out-page iframe {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.grants-page .card {
+  margin-top: 20px;
+  border-bottom: 1px solid lightgray;
+}
+.grants-page .card .card-title {
+  font-size: 120%;
+  font-weight: bold;
+}
+.grants-page .card .card-title img {
+  width: 100px;
+  height: 100px;
+}
+.grants-page .card label {
+  font-weight: bold;
+}
+
+.page-consent div.client-logo > img {
+  max-height: 48px;
+}
+
+.discovery-document {
+  height: 700px;
+}
+.discovery-document pre {
+  max-height: fit-content;
+}
+.discovery-document pre code {
+  font-size: 0.9em;
+  padding: 0;
+  margin: 0;
+}

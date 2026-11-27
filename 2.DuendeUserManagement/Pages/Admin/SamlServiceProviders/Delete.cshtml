@@ -1,0 +1,28 @@
+@page
+@model Test.Pages.Admin.SamlServiceProviders.DeleteModel
+
+<div class="container-fluid mb-4 px-0">
+
+    <header class="pb-3 mb-4 border-bottom">
+        <h1 class="fw-bold">
+            <i class="bi bi-shield-lock text-brand"></i>
+            Delete SAML Service Provider
+        </h1>
+    </header>
+
+    <div class="alert alert-warning">
+        Are you sure you want to delete the Service Provider <strong>@Model.EntityId</strong>?
+        This action cannot be undone.
+    </div>
+
+    <partial name="_ValidationSummary" />
+
+    <form method="post">
+        <input type="hidden" asp-for="Id" />        <button type="submit" class="btn btn-danger">
+            <i class="bi bi-trash"></i>
+            Delete
+        </button>
+        <a asp-page="/Admin/SamlServiceProviders/Index" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+
+</div>

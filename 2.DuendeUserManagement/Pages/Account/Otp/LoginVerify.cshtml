@@ -1,0 +1,40 @@
+@page
+@model Test.Pages.Account.Otp.LoginVerifyModel
+@{
+    ViewData["Title"] = "Verify Your Email";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <h2 class="mb-4 text-center">Verify Your Email</h2>
+
+        @if (Model.IsConsoleOtpDelivery)
+        {
+            <div class="alert alert-warning" role="alert">
+                One-time codes are shown in the server console. Configure email delivery (Smtp) before going live.
+            </div>
+        }
+
+        <div class="alert alert-info" role="alert">
+            We've sent a verification code to <strong>@Model.Email</strong>.
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="alert alert-danger" role="alert">@Model.ErrorMessage</div>
+        }
+
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="Code" class="form-label">Verification code</label>
+                <input asp-for="Code" type="text" class="form-control" placeholder="Enter the code" required autofocus />
+                <span asp-validation-for="Code" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Verify and sign in</button>
+        </form>
+
+        <div class="text-center mt-3">
+            <a asp-page="./Login">Back to sign in</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,102 @@
+@page
+@model Test.Pages.Home.Index
+
+<div class="px-4 pt-5 text-center">
+    <img class="d-block mx-auto mt-4 mb-4 w-25 p-4" src="~/img/duende-logo-full.svg" alt="Duende Logo">
+    <h1 class="display-5 fw-bold text-brand">Welcome To Duende IdentityServer</h1>
+    <div class="col-lg-6 mx-auto">
+        <p class="lead mb-4">
+            Meet Duende IdentityServer. A secure, flexible, and standards-compliant framework for OpenID Connect and OAuth
+            2.0.<br />
+            Use it as-is, or with full control of your UI, UX, business logic, and data. You decide.
+        </p>
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+            <a type="button" class="btn btn-primary btn-lg px-4 gap-3" href="https://duende.link" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-award"></i>
+                Get a License
+            </a>
+            <a class="btn btn-outline-secondary btn-lg px-4" href="https://duende.link/docs" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-book"></i>
+                Learn More
+            </a>
+        </div>
+    </div>
+    <div class="py-4 my-2 text-start">
+        <hr />
+
+        <div class="row">
+            <div class="col-lg-6 mx-auto">
+                <h2 class="h4 pt-2">
+                    <i class="bi bi-lightbulb-fill" style="color: var(--brand-color)"></i>
+                    Next Steps
+                </h2>
+                <p>
+                    Some common next steps for configuring your instance of IdentityServer may include
+                    <a href="https://duende.link/t/clients" target="_blank"
+                       rel="noopener noreferrer">adding clients,</a>
+                    <partial name="_UserStoreLink" />
+                    <a href="https://duende.link/t/data-protection" target="_blank" rel="noopener noreferrer">
+                        configure data
+                        protection,
+                    </a>
+                    <a href="https://duende.link/t/best-practices" target="_blank" rel="noopener noreferrer">
+                        learn about our security
+                        best
+                        practices,
+                    </a> and <a href="https://duende.link/t/quick-starts">watch our quickstart guides.</a>
+                </p>
+
+                <h2 class="h4 pt-2">
+                    <i class="bi bi-star-fill" style="color: var(--brand-color)"></i>
+                    Included in this app
+                </h2>
+                <ul>
+                    <li><span class="fw-medium">Admin dashboard</span>: view a high-level overview of your IdentityServer instance.</li>
+                    <li><span class="fw-medium">Clients</span>: configure and manage interactive and machine-to-machine clients.</li>
+                    <li><span class="fw-medium">Identity Scopes</span>: configure and manage identity-resource scopes and their claims.</li>
+                    <li><span class="fw-medium">API Scopes</span>: configure and manage API scopes and their claims.</li>
+                    <li><span class="fw-medium">Server-Side Sessions</span>: view and revoke active sessions managed by IdentityServer.</li>
+                    <li><span class="fw-medium">Portal</span>: a client-facing view of applications the current user can access.</li>
+                    <partial name="_SamlLinks" optional="true" />
+                </ul>
+
+                <h2 class="h4 pt-2">
+                    <i class="bi bi-database-fill" style="color: var(--brand-color)"></i>
+                    Configuration store
+                </h2>
+                <div>
+                    <partial name="_DataStoreSection" />
+                </div>
+            </div>
+
+            <div class="col-lg-6 mx-auto">
+                <h2 class="h4 pt-2">
+                    <i class="bi bi-brush-fill" style="color: var(--brand-color)"></i>
+                    Customize and extend IdentityServer
+                </h2>
+                <div>
+                    <p>
+                        This is your project. Every page, service, and configuration file here is code you own: change the UI,
+                        adjust the business logic, and wire up your own data as your application requires.
+                    </p>
+                    <p>
+                        It is up to you to maintain the IdentityServer user interface.
+                    </p>
+                    <p>
+                        Check out our <a href="https://duende.link/docs">docs</a> and
+                        <a href="https://duende.link/community">developer community</a> if you need assistance.
+                    </p>
+                </div>
+
+                <h2 class="h4 pt-2">
+                    <i class="bi bi-person-fill" style="color: var(--brand-color)"></i>
+                    User store
+                </h2>
+                <div>
+                    <partial name="_UserStoreSection" />
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

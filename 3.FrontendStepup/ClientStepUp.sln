@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ClientStepUp.Web", "ClientStepUp.Web\ClientStepUp.Web.csproj", "{4BEDD572-0F05-46D0-AF88-300C38437F43}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ClientStepUp.Identity", "ClientStepUp.Identity\ClientStepUp.Identity.csproj", "{B18EA681-071E-46E5-976A-CEFE03CD475F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4BEDD572-0F05-46D0-AF88-300C38437F43}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4BEDD572-0F05-46D0-AF88-300C38437F43}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4BEDD572-0F05-46D0-AF88-300C38437F43}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4BEDD572-0F05-46D0-AF88-300C38437F43}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B18EA681-071E-46E5-976A-CEFE03CD475F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B18EA681-071E-46E5-976A-CEFE03CD475F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B18EA681-071E-46E5-976A-CEFE03CD475F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B18EA681-071E-46E5-976A-CEFE03CD475F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

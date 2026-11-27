@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Test</RootNamespace>
+    <!-- Must match "@addTagHelper *, Test" in Pages/_ViewImports.cshtml. -->
+    <AssemblyName>Test</AssemblyName>
+    <NoWarn>$(NoWarn);IDE0130</NoWarn>
+    <!-- Namespace does not match folder structure -->
+    <NoWarn>$(NoWarn);CA2007</NoWarn>
+    <!-- Do not directly await a Task -->
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Remove="compilerconfig.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Duende.IdentityServer.EntityFramework" Version="8.1.0-preview.4" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="10.0.7" />
+    <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Duende.Storage over SQLite. -->
+    <PackageReference Include="Duende.Storage.Sqlite" Version="2.0.0-preview.3" />
+    <!-- Pins SQLitePCLRaw to a version without the high-severity advisory
+         GHSA-2m69-gcr7-jv3q that the SQLite driver's default dependency would otherwise pull in
+         (NU1903). -->
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Duende.UserManagement" Version="2.0.0-preview.3" />
+    <!-- Provides AddUserManagement() on IIdentityServerBuilder. -->
+    <PackageReference Include="Duende.UserManagement.IdentityServer8" Version="2.0.0-preview.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="compilerconfig.json" />
+  </ItemGroup>
+</Project>

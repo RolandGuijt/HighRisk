@@ -1,0 +1,46 @@
+@page
+@model Test.Pages.Account.Otp.LoginModel
+@{
+    ViewData["Title"] = "Sign In";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <h2 class="mb-4 text-center">Sign In</h2>
+
+        @if (Model.IsConsoleOtpDelivery)
+        {
+            <div class="alert alert-warning" role="alert">
+                One-time codes are shown in the server console. Configure email delivery (Smtp) before going live.
+            </div>
+        }
+
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="alert alert-danger" role="alert">@Model.ErrorMessage</div>
+        }
+
+        <form method="post">
+            <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">Email address</label>
+                <input asp-for="Email" type="email" class="form-control" placeholder="you@example.com" required autofocus />
+                <span asp-validation-for="Email" class="text-danger"></span>
+                <div class="form-text">We'll email you a one-time verification code. New here? Signing in with your email creates your account automatically.</div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Send verification code</button>
+        </form>
+
+        <hr class="my-4" />
+
+        <button type="button" id="passkey-signin" class="btn btn-outline-secondary w-100" data-passkey-signin data-passkey-status="passkey-status" data-return-url="@Model.ReturnUrl">Sign in with a passkey</button>
+        <div id="passkey-status" role="status" aria-live="polite" aria-atomic="true" class="form-text mt-2"></div>
+    </div>
+</div>
+
+@section Scripts {
+    @* MapUserManagement() serves the client script at "/passkeys/js" (PasskeysRouteOptions defaults:
+       Route="/passkeys", PasskeysJavaScript="/js"); the script itself calls /passkeys/{register,authenticate}/*.
+       Not license-gated. Keep in sync if those route options are ever customised. *@
+    <script src="/passkeys/js"></script>
+}

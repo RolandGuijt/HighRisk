@@ -1,0 +1,31 @@
+@page
+@model Test.Pages.Account.Otp.EnrollModel
+@{
+    ViewData["Title"] = "Add a Passkey";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <h2 class="mb-4 text-center">Add a Passkey</h2>
+        <p>
+            Passkeys let you sign in with your device's fingerprint, face recognition, or PIN instead of
+            an emailed code. You can add one now, or skip and add it later from your account settings.
+        </p>
+
+        <div id="passkey-status" role="status" aria-live="polite" aria-atomic="true" class="form-text mb-3"></div>
+
+        <button type="button" id="passkey-register" class="btn btn-primary w-100 mb-2" data-passkey-register data-passkey-status="passkey-status" data-return-url="@Model.ReturnUrl">Add a passkey</button>
+
+        <form method="post" asp-page-handler="Skip">
+            <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+            <button type="submit" class="btn btn-outline-secondary w-100">Skip for now</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @* MapUserManagement() serves the client script at "/passkeys/js" (PasskeysRouteOptions defaults:
+       Route="/passkeys", PasskeysJavaScript="/js"); the script itself calls /passkeys/{register,authenticate}/*.
+       Not license-gated. Keep in sync if those route options are ever customised. *@
+    <script src="/passkeys/js"></script>
+}

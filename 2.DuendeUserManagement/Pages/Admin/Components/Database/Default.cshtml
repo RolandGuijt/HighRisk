@@ -1,0 +1,28 @@
+@model Test.Pages.Components.Database.DatabaseViewModel
+
+<div class="card h-100 text-bg-light">
+    <h5 class="card-header">
+        <i class="bi bi-database me-2"></i>
+        Databases
+        <a href="https://duende.link/p/ef-quickstart" class="float-end">
+            <i class="bi bi-book"></i>
+            <span class="visually-hidden">Learn More</span>
+        </a>
+    </h5>
+    <div class="card-body bg-white">
+        <table class="table table-sm">
+            <tr>
+                <th scope="row">Configuration</th>
+                <td>@Model.ConfigurationDatabaseKind</td>
+            </tr>
+            <tr>
+                <th scope="row">Operational</th>
+                <td>@Model.OperationalDatabaseKind</td>
+            </tr>
+            <tr>
+                <th scope="row">@Model.VersionLabel</th>
+                <td>@Model.VersionValue</td>
+            </tr>
+        </table>
+    </div>
+</div>

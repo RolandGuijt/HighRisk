@@ -1,0 +1,228 @@
+@page
+@model Test.Pages.Admin.SamlServiceProviders.Import.IndexModel
+
+<div class="container-fluid mb-4 px-0">
+
+    <header class="pb-3 mb-4 border-bottom">
+        <h1 class="fw-bold">
+            <i class="bi bi-upload text-brand"></i>
+            Import SAML Service Provider Metadata
+        </h1>
+    </header>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger">@Model.ErrorMessage</div>
+    }
+
+    @if (Model.Stage == Test.Pages.Admin.SamlServiceProviders.Import.IndexModel.ImportStage.Input)
+    {
+        <form method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label asp-for="PastedXml" class="form-label">Paste SAML metadata XML</label>
+                <textarea asp-for="PastedXml" class="form-control" rows="10" placeholder="&lt;EntityDescriptor ...&gt;"></textarea>
+            </div>
+            <div class="mb-3">
+                <label asp-for="UploadedFile" class="form-label">...or upload a metadata file</label>
+                <input asp-for="UploadedFile" class="form-control" type="file" accept=".xml,application/xml,text/xml,application/samlmetadata+xml" />
+                <div class="form-text">Maximum size: 1 MB. Only well-formed SAML 2.0 SP metadata is accepted; DOCTYPE/DTD content is always rejected.</div>
+            </div>
+            <button type="submit" formaction="?handler=Parse" class="btn btn-primary">Parse metadata</button>
+            <a asp-page="/Admin/SamlServiceProviders/Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    }
+
+    @if (Model.Stage == Test.Pages.Admin.SamlServiceProviders.Import.IndexModel.ImportStage.Disambiguate)
+    {
+        <form method="post">
+            <input type="hidden" asp-for="PendingXml" />
+            <fieldset>
+            <legend class="fs-6">This metadata document describes more than one Service Provider entity. Select the one to import:</legend>
+            @foreach (var (candidateEntityId, index) in Model.CandidateEntityIds.Select((id, i) => (id, i)))
+            {
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="SelectedEntityId" id="entity-@index" value="@candidateEntityId" />
+                    <label class="form-check-label" for="entity-@index">@candidateEntityId</label>
+                </div>
+            }
+            </fieldset>
+            <button type="submit" formaction="?handler=SelectEntity" class="btn btn-primary mt-2">Continue</button>
+            <a asp-page="/Admin/SamlServiceProviders/Import/Index" class="btn btn-outline-secondary mt-2">Start over</a>
+        </form>
+    }
+
+    @if (Model.Stage == Test.Pages.Admin.SamlServiceProviders.Import.IndexModel.ImportStage.Preview && Model.ParseResult is not null)
+    {
+        var result = Model.ParseResult;
+        <div class="card mb-3">
+            <div class="card-header">Preview - review before importing</div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-3">Entity Id</dt>
+                    <dd class="col-sm-9">@result.EntityId</dd>
+
+                    <dt class="col-sm-3">AuthnRequests Signed</dt>
+                    <dd class="col-sm-9">@result.AuthnRequestsSigned</dd>
+
+                    <dt class="col-sm-3">Assertion Consumer Service Endpoints</dt>
+                    <dd class="col-sm-9">
+                        <ul class="mb-0">
+                            @foreach (var acs in result.AssertionConsumerServices)
+                            {
+                                <li>
+                                    [@acs.Index]@(acs.IsDefault ? " (default)" : "") @acs.Location - @acs.RawBindingUrn
+                                    @if (acs.Binding is null)
+                                    {
+                                        <span class="text-warning">(unsupported binding - will not be prefilled)</span>
+                                    }
+                                </li>
+                            }
+                        </ul>
+                    </dd>
+
+                    <dt class="col-sm-3">Single Logout Endpoints</dt>
+                    <dd class="col-sm-9">
+                        <ul class="mb-0">
+                            @foreach (var slo in result.SingleLogoutServices)
+                            {
+                                <li>
+                                    @slo.Location - @slo.RawBindingUrn
+                                    @if (slo.Binding is null)
+                                    {
+                                        <span class="text-warning">(unsupported binding - will not be prefilled)</span>
+                                    }
+                                </li>
+                            }
+                        </ul>
+                    </dd>
+
+                    <dt class="col-sm-3">Certificates</dt>
+                    <dd class="col-sm-9">
+                        @if (result.Certificates.Count == 0)
+                        {
+                            <span class="text-muted">None</span>
+                        }
+                        <ul class="mb-0">
+                            @foreach (var cert in result.Certificates)
+                            {
+                                <li>
+                                    <strong>@cert.Use</strong> - @cert.Subject
+                                    <br />
+                                    <small class="text-muted">Fingerprint (SHA-1): <code>@cert.Thumbprint</code></small>
+                                    <br />
+                                    <small class="text-muted">Valid: @cert.NotBefore.UtcDateTime - @cert.NotAfter.UtcDateTime (UTC)</small>
+                                </li>
+                            }
+                        </ul>
+                    </dd>
+                </dl>
+            </div>
+        </div>
+
+        @if (result.Warnings.Count > 0)
+        {
+            <div class="alert alert-warning">
+                <strong>Some endpoints were skipped:</strong>
+                <ul class="mb-0">
+                    @foreach (var warning in result.Warnings)
+                    {
+                        <li>@warning</li>
+                    }
+                </ul>
+            </div>
+        }
+
+        <div class="alert alert-warning">
+            Certificates shown above are untrusted until you confirm this import. Confirming trusts them
+            <strong>only</strong> for the single Service Provider you are about to create - no operating system or
+            machine trust store is modified.
+        </div>
+
+        <form method="post">
+            <input type="hidden" asp-for="PendingXml" />
+            <input type="hidden" asp-for="SelectedEntityId" />
+            <button type="submit" formaction="?handler=Confirm" class="btn btn-primary">Confirm import</button>
+            <a asp-page="/Admin/SamlServiceProviders/Import/Index" class="btn btn-outline-secondary">Start over</a>
+        </form>
+    }
+
+    @if (Model.Stage == Test.Pages.Admin.SamlServiceProviders.Import.IndexModel.ImportStage.Confirmed && Model.PrefillModel is not null)
+    {
+        var prefill = Model.PrefillModel;
+        <p class="text-muted">
+            Review the prefilled values below, then click Create to save the new Service Provider through the
+            normal create flow.
+        </p>
+        <form method="post" asp-page="/Admin/SamlServiceProviders/New" asp-page-handler="Save">
+            <div class="mb-3">
+                <label class="form-label" for="import-entity-id">Entity Id</label>
+                <input class="form-control" id="import-entity-id" name="InputModel.EntityId" value="@prefill.EntityId" />
+            </div>
+
+            @for (var i = 0; i < prefill.AcsEndpoints.Count; i++)
+            {
+                var acs = prefill.AcsEndpoints[i];
+                <div class="row g-2 mb-2">
+                    <div class="col-md-6">
+                        <label class="form-label" for="import-acs-location-@i">ACS Location</label>
+                        <input class="form-control" id="import-acs-location-@i" name="InputModel.AcsEndpoints[@i].Location" value="@acs.Location" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label" for="import-acs-binding-@i">Binding</label>
+                        <input type="hidden" name="InputModel.AcsEndpoints[@i].Binding" value="HttpPost" />
+                        <input class="form-control" id="import-acs-binding-@i" value="HTTP-POST" readonly />
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label" for="import-acs-index-@i">Index</label>
+                        <input class="form-control" id="import-acs-index-@i" name="InputModel.AcsEndpoints[@i].Index" value="@acs.Index" />
+                    </div>
+                    <div class="col-md-1 form-check">
+                        <input class="form-check-input" type="checkbox" id="import-acs-default-@i" name="InputModel.AcsEndpoints[@i].IsDefault" value="true" checked="@acs.IsDefault" />
+                        <label class="form-check-label" for="import-acs-default-@i">Default</label>
+                    </div>
+                </div>
+            }
+
+            @for (var i = 0; i < prefill.SloEndpoints.Count; i++)
+            {
+                var slo = prefill.SloEndpoints[i];
+                <div class="row g-2 mb-2">
+                    <div class="col-md-8">
+                        <label class="form-label" for="import-slo-location-@i">SLO Location</label>
+                        <input class="form-control" id="import-slo-location-@i" name="InputModel.SloEndpoints[@i].Location" value="@slo.Location" />
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label" for="import-slo-binding-@i">Binding</label>
+                        <select class="form-select" id="import-slo-binding-@i" name="InputModel.SloEndpoints[@i].Binding">
+                            @foreach (var value in Enum.GetValues<Duende.IdentityServer.Models.SamlBinding>())
+                            {
+                                <option value="@value" selected="@(value == slo.Binding)">@value</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+            }
+
+            @for (var i = 0; i < prefill.Certificates.Count; i++)
+            {
+                var cert = prefill.Certificates[i];
+                <div class="row g-2 mb-2">
+                    <input type="hidden" name="InputModel.Certificates[@i].Base64Data" value="@cert.Base64Data" />
+                    <input type="hidden" name="InputModel.Certificates[@i].Use" value="@cert.Use" />
+                    <div class="col-md-12">
+                        <small class="text-muted">Certificate (@cert.Use): @cert.Subject - fingerprint <code>@cert.Fingerprint</code></small>
+                    </div>
+                </div>
+            }
+
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="import-require-signed" name="InputModel.RequireSignedAuthnRequests" value="true" checked="@(prefill.RequireSignedAuthnRequests == true)" />
+                <label class="form-check-label" for="import-require-signed">Require Signed AuthnRequests (as declared by the imported metadata)</label>
+            </div>
+
+            <button type="submit" class="btn btn-success">Create</button>
+            <a asp-page="/Admin/SamlServiceProviders/Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    }
+
+</div>
