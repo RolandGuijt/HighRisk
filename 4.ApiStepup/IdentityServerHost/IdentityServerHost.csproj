@@ -6,7 +6,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Duende.IdentityServer" />
+    <PackageReference Include="Duende.IdentityServer" Version="7.4.15" />
   </ItemGroup>
 
 </Project>
